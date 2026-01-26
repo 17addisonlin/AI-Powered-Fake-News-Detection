@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+transformers
+requests
+beautifulsoup4
+torch
+celery
+gunicorn
+scikit-learn
+matplotlib
+pandas
