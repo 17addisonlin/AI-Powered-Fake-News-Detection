@@ -9,3 +9,5 @@ gunicorn
 scikit-learn
 matplotlib
 pandas
+jinja2
+uvicorn app.main:app --reload

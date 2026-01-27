@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrustMeter - News Detection + Fact Check</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grain"></div>
+    </div>
+
+    <main class="page">
+      <header class="hero">
+        <div class="badge">AI News Credibility Scanner</div>
+        <h1>
+          TrustMeter
+          <span class="accent">clarifies news and claims</span>
+        </h1>
+        <p class="subhead">
+          Analyze full articles or links for fake news, and verify single
+          statements with Wikipedia-backed evidence and confidence.
+        </p>
+        <div class="hero-actions">
+          <button class="cta" id="sampleBtn">Load sample</button>
+          <button class="ghost" id="clearBtn">Clear</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Analyze news content</h2>
+          <p>Classify articles as real or fake with a confidence score.</p>
+        </div>
+
+        <form id="analyzeForm" class="form">
+          <label class="label" for="newsText">Text input</label>
+          <textarea
+            id="newsText"
+            name="text"
+            placeholder="Paste a news article, a statement, or a snippet..."
+            rows="8"
+          ></textarea>
+
+          <div class="split">
+            <div class="field">
+              <label class="label" for="newsUrl">Or analyze a URL</label>
+              <input
+                id="newsUrl"
+                name="url"
+                type="url"
+                placeholder="https://example.com/news-article"
+              />
+            </div>
+            <div class="field">
+              <label class="label">Processing mode</label>
+              <div class="toggle-group" role="group" aria-label="Mode">
+                <button type="button" class="toggle active" data-mode="fast">
+                  Fast
+                </button>
+                <button type="button" class="toggle" data-mode="deep">
+                  Deep
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="cta" type="submit" id="analyzeBtn">Analyze</button>
+            <div class="status" id="statusText">Ready</div>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel fact-panel">
+        <div class="panel-header">
+          <h2>Fact-check a statement</h2>
+          <p>Returns Supported / Refuted / Not enough info with evidence.</p>
+        </div>
+
+        <form id="factForm" class="form">
+          <label class="label" for="claimInput">Statement</label>
+          <textarea
+            id="claimInput"
+            name="claim"
+            placeholder="Example: New York is a state in the United States."
+            rows="4"
+            required
+          ></textarea>
+
+          <div class="actions">
+            <button class="cta" type="submit" id="factBtn">Check statement</button>
+            <div class="status" id="factStatus">Ready</div>
+          </div>
+        </form>
+      </section>
+
+      <section class="results" id="results">
+        <div class="result-card">
+          <div class="result-header">
+            <h3>Prediction</h3>
+            <span class="pill" id="predictionPill">-</span>
+          </div>
+          <div class="score">
+            <div class="score-label">Confidence</div>
+            <div class="score-value" id="confidenceValue">--%</div>
+            <div class="score-bar">
+              <div class="score-fill" id="confidenceFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card subtle">
+          <div class="result-header">
+            <h3>Suspicious signals</h3>
+            <span class="pill muted">beta</span>
+          </div>
+          <ul class="signals" id="signalsList">
+            <li>Look for absolute language or extraordinary claims.</li>
+            <li>Check whether sources are named and verifiable.</li>
+            <li>Compare the timeline with trusted outlets.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="results fact-results">
+        <div class="result-card">
+          <div class="result-header">
+            <h3>Statement verdict</h3>
+            <span class="pill" id="factLabel">-</span>
+          </div>
+          <div class="score">
+            <div class="score-label">Confidence</div>
+            <div class="score-value" id="factConfidence">--%</div>
+            <div class="score-bar">
+              <div class="score-fill" id="factFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card subtle">
+          <div class="result-header">
+            <h3>Evidence</h3>
+            <span class="pill muted">wikipedia</span>
+          </div>
+          <ul class="signals" id="factEvidence">
+            <li>Add a statement to see sources.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="footnote">
+        <p>
+          Tip: For best accuracy, include the full article and context rather
+          than headlines alone.
+        </p>
+        <p>For educational purpose, some information is not accurate.</p>
+      </section>
+    </main>
+
+    <script src="/static/app.js?v=2"></script>
+  </body>
+</html>
