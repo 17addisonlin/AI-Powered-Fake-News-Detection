@@ -1,4 +1,4 @@
-# AI Powered Fake News Detection (TrustMeter)
+# AI Based (TrustMeter) News and Fact-Checking
 <a id="readme-top"></a>
 
 <p align="center">
